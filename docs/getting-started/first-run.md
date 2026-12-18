@@ -84,18 +84,20 @@ This can be done by
 using the `GlobalNamespaceWriter` which writes all types to a single TypeScript file with namespaces:
 
 ```ts
-declare namespace App.Data {
-    export type PostData = {
-        title: string;
-        slug: string;
-        type: App.Enums.PostType;
-        tags: Array<string>;
-        publish_date: string | null;
-        published: boolean;
-    };
-}
-declare namespace App.Enums {
-    export type PostType = 'news' | 'blog';
+declare namespace App {
+    namespace Data {
+        export type PostData = {
+            title: string;
+            slug: string;
+            type: App.Enums.PostType;
+            tags: Array<string>;
+            publish_date: string | null;
+            published: boolean;
+        };
+    }
+    namespace Enums {
+        export type PostType = 'news' | 'blog';
+    }
 }
 ```
 

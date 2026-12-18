@@ -60,8 +60,10 @@ $config->provider(new AddLaravelCollectionProvider());
 Our transformed TypeScript will have the following type:
 
 ```ts
-namespace Illuminate.Support {
-    export type Collection<T> = Array<T>;
+declare namespace Illuminate {
+    namespace Support {
+        export type Collection<T> = Array<T>;
+    }
 }
 ```
 

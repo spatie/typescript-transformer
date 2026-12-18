@@ -98,6 +98,57 @@ export type Post = {
 };
 ```
 
+Generic classes are supported using `@template`:
+
+```php
+/**
+ * @template T
+ */
+#[TypeScript]
+class Paginated
+{
+    /** @var array<int, T> */
+    public array $items;
+
+    public int $total;
+}
+
+#[TypeScript]
+class Blog
+{
+    /** @var Paginated<Post> */
+    public Paginated $posts;
+}
+```
+
+This will be converted to:
+
+```ts
+export type Paginated<T> = {
+    items: T[];
+    total: number;
+};
+
+export type Blog = {
+    posts: Paginated<Post>;
+};
+```
+
+The `ModuleWriter` creates a module for each PHP namespace and adds imports where needed:
+
+```ts
+// types/App/Data/index.ts
+import { PostStatus } from '../Enums';
+
+export type Post = {
+    title: string;
+    status: PostStatus;
+};
+
+// types/App/Enums/index.ts
+export type PostStatus = 'draft' | 'published';
+```
+
 You configure what should be transformed and how it should be written:
 
 ```php
@@ -112,8 +163,9 @@ $config = TypeScriptTransformerConfigFactory::create()
 TypeScriptTransformer::create($config)->execute();
 ```
 
-And that's just the beginning! TypeScript transformer can also handle generics, write types to namespaces or modules,
-watch your files for changes and even allows you to create TypeScript functions.
+And that's just the beginning! TypeScript transformer can also write global namespace declaration files, format the
+output with Prettier or ESLint, watch your files for changes and even allows you to create TypeScript functions. You can
+add your own transformers, providers and writers when you need something the package doesn't offer out of the box.
 
 Using Laravel? Then take a look at [laravel-typescript-transformer](https://github.com/spatie/laravel-typescript-transformer).
 

@@ -41,11 +41,13 @@ class User
 This will transform as such:
 
 ```ts
-declare namespace Data.Users {
-    export type User = {
-        id: number;
-        name: string;
-    };
+declare namespace Data {
+    namespace Users {
+        export type User = {
+            id: number;
+            name: string;
+        };
+    }
 }
 ```
 

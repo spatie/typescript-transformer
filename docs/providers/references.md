@@ -30,8 +30,10 @@ conflict with other packages.
 In the end the transformed TypeScript will look like this:
 
 ```ts
-namespace App.Languages {
-    export type Type = 'PHP' | 'TypeScript';
+declare namespace App {
+    namespace Languages {
+        export type Type = 'PHP' | 'TypeScript';
+    }
 }
 ```
 
@@ -53,10 +55,15 @@ new Transformed(
 The transformed TypeScript now will look like this:
 
 ```ts
-namespace App.Compilers {
-    export type Compiler = {
-        type: App.Languages.Type;
-    };
+declare namespace App {
+    namespace Compilers {
+        export type Compiler = {
+            type: App.Languages.Type;
+        };
+    }
+    namespace Languages {
+        export type Type = 'PHP' | 'TypeScript';
+    }
 }
 ```
 
