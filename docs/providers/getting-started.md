@@ -44,7 +44,7 @@ class AddLaravelCollectionProvider implements TransformedProvider
             ),
             reference: new ClassStringReference(Collection::class),
             location: ['Illuminate', 'Support']
-        ));
+        );
 
         return [$type];
     }
