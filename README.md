@@ -5,7 +5,7 @@
 [![PHPStan](https://github.com/spatie/typescript-transformer/actions/workflows/phpstan.yml/badge.svg)](https://github.com/spatie/typescript-transformer/actions/workflows/phpstan.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/spatie/typescript-transformer.svg?style=flat-square)](https://packagist.org/packages/spatie/typescript-transformer)
 
-This package allows you to convert PHP classes & more to TypeScript.
+This package allows you to convert PHP classes & more to TypeScript. You can find the full documentation [on our website](https://spatie.be/docs/typescript-transformer/v3/introduction).
 
 This class...
 
@@ -45,8 +45,80 @@ The `Languages` enum will be converted to:
 export type Languages = 'typescript' | 'php';
 ```
 
-And that's just the beginning! TypeScript transformer can handle complex types, generics and even allows you to create
-TypeScript functions.
+The package also reads your docblocks, links types to each other and lets you tweak the output with attributes:
+
+```php
+#[TypeScript]
+class Post
+{
+    public string $title;
+
+    public PostStatus $status;
+
+    public Author $author;
+
+    /** @var array<int, Author> */
+    public array $coAuthors;
+
+    /** @var array<string, string> */
+    public array $translations;
+
+    /** @var array{width: int, height: int} */
+    public array $cover;
+
+    public DateTimeImmutable $publishedAt;
+
+    #[Optional]
+    public ?string $excerpt;
+
+    #[Hidden]
+    public string $internalNotes;
+
+    #[LiteralTypeScriptType('`#${string}`')]
+    public string $color;
+}
+```
+
+This will be converted to:
+
+```ts
+export type Post = {
+    title: string;
+    status: PostStatus;
+    author: Author;
+    coAuthors: Author[];
+    translations: Record<string, string>;
+    cover: {
+        width: number;
+        height: number;
+    };
+    publishedAt: string;
+    excerpt?: string | null;
+    color: `#${string}`;
+};
+```
+
+You configure what should be transformed and how it should be written:
+
+```php
+$config = TypeScriptTransformerConfigFactory::create()
+    ->transformer(new EnumTransformer())
+    ->transformer(new AttributedClassTransformer())
+    ->transformDirectories(__DIR__.'/src')
+    ->replaceType(DateTimeInterface::class, 'string')
+    ->writer(new ModuleWriter())
+    ->outputDirectory(__DIR__.'/resources/types');
+
+TypeScriptTransformer::create($config)->execute();
+```
+
+And that's just the beginning! TypeScript transformer can also handle generics, write types to namespaces or modules,
+watch your files for changes and even allows you to create TypeScript functions.
+
+Using Laravel? Then take a look at [laravel-typescript-transformer](https://github.com/spatie/laravel-typescript-transformer).
+
+It sets everything up for you and adds support for Laravel specific features like typed routes, controllers
+and [laravel-data](https://github.com/spatie/laravel-data) objects.
 
 You can find the full documentation [here](https://spatie.be/docs/typescript-transformer/v3/introduction).
 
