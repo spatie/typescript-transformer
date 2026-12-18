@@ -49,9 +49,9 @@ to limit the types of nodes the callback runs on:
 
 ```php
 Visitor::create()
-    ->after(function (TypeScriptUnion $node, [TypeScriptUnion::class]) {
+    ->after(function (TypeScriptUnion $node) {
         // Do something with TypeScriptUnion nodes
-    })
+    }, [TypeScriptUnion::class])
     ->execute($rootNode);
 ```
 
@@ -62,11 +62,11 @@ replace a node in the tree like this:
 use Spatie\TypeScriptTransformer\Visitor\VisitorOperation;
 
 Visitor::create()
-    ->after(function (TypeScriptUnion $node, [TypeScriptUnion::class]) {
+    ->after(function (TypeScriptUnion $node) {
         if(count($node->types) === 1) {
             return VisitorOperation::replace(array_values($node->types)[0]);
         }
-    })
+    }, [TypeScriptUnion::class])
     ->execute($rootNode);
 ```
 
@@ -76,9 +76,9 @@ It is also possible to remove a node from the tree:
 
 ```php
 Visitor::create()
-    ->after(function (TypeScriptString $node, [TypeScriptString::class]) {
+    ->after(function (TypeScriptString $node) {
         return VisitorOperation::remove();
-    })
+    }, [TypeScriptString::class])
     ->execute($rootNode);
 ```
 
